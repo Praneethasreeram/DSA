@@ -1,46 +1,43 @@
 class Solution {
     public int maximumSwap(int num) {
-        String s=String.valueOf(num);
-        int arr[]=new int[s.length()];
-        for(int i=0;i<arr.length;i++)
+        String Snum=Integer.toString(num);
+        int[] arrSnum=new int[Snum.length()];
+        for(int i=0;i<Snum.length();i++)
         {
-            char ch=s.charAt(i);
-            arr[i]=ch-'0';
-           
+            char ch=Snum.charAt(i);
+            arrSnum[i]=ch -'0';
         }
-        int max=0;
-        for(int i=0;i<arr.length;i++)
+        int swaped=0;
+        for(int i=0;i<Snum.length();i++)
         {
-            int left=i;
-            int right=-1;
-            
-            max=arr[i];
-            for(int j=i+1;j<arr.length;j++)
-            { 
-                if(arr[j]>=max)
-                {
-                  
-                    max=arr[j];
-                    right=j;
-                }
-            }
-            if(max>arr[i])
+            int digit=arrSnum[i];
+           int max=digit;
+           int index=-1;
+            for(int j=i+1;j<arrSnum.length;j++)
             {
-                int temp=arr[left];
-                arr[left]=arr[right];
-                arr[right]=temp;
+               if(arrSnum[j]>=max)
+               {
+                 max=arrSnum[j];
+                 index=j;
+               }
+            }
+             if(max>digit)
+               {
+                int temp=max;
+                 arrSnum[index]=arrSnum[i];
+                 arrSnum[i]=temp;
+                 swaped=1;
+               }
+            if(swaped==1)
+            {
                 break;
             }
         }
-      
-        StringBuilder res=new StringBuilder();
-        for(int number : arr)
+        String res="";
+        for(int i=0;i<arrSnum.length;i++)
         {
-            res.append(number);
+            res+=arrSnum[i];
         }
-        String finalRes=res.toString();
-        return Integer.parseInt(finalRes);
-
-        
+        return Integer.parseInt(res);
     }
 }
