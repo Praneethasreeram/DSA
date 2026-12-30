@@ -15,39 +15,35 @@
  */
 class Solution {
     public List<List<Integer>> levelOrder(TreeNode root) {
-        Queue<TreeNode> q=new ArrayDeque<>();
+        Queue<TreeNode> q =new ArrayDeque<>();
         List<List<Integer>> res=new ArrayList<>();
         if(root!=null)
         {
-        q.offer(root);
-        
+          q.offer(root);
+        }
         while(!q.isEmpty())
         {
-            List<Integer> sub=new ArrayList<>();
+            List<Integer> result=new ArrayList<>();
             int size=q.size();
+           
             for(int i=1;i<=size;i++)
             {
-                if(q.peek().left!=null)
+                TreeNode node=q.poll();
+                if(node.left!=null)
                 {
-                    q.offer(q.peek().left);
+                    q.offer(node.left);
                 }
-                if(q.peek().right!=null)
+                 if(node.right!=null)
                 {
-                    q.offer(q.peek().right);
+                    q.offer(node.right);
                 }
-               TreeNode removed= q.poll();
-               sub.add(removed.val);
-
+                result.add(node.val);
 
             }
-            res.add(sub);
+            res.add(result);
 
         }
-        }
-        
         return res;
-        
-
         
     }
 }
